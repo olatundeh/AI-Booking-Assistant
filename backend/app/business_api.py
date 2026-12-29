@@ -4,6 +4,22 @@ from fastapi import FastAPI
 
 app = FastAPI(title="Booking Business API")
 
+@app.get("/")
+def root():
+    return {
+        "message": "Booking Business API",
+        "status": "running",
+        "version": "1.0.0",
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "service": "booking-business-api",
+    }
+
 FLIGHTS = [
     {
         "id": 101,
