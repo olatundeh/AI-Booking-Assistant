@@ -18,7 +18,7 @@ mcp = FastMCP("booking-tools")
 
 BUSINESS_API_URL = os.getenv(
     "BUSINESS_API_URL",
-    "http://localhost:8001",
+    "http://127.0.0.1:8001",
 ).rstrip("/")
 
 
