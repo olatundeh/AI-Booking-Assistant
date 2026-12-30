@@ -115,8 +115,15 @@ async def main():
             config=config,
         )
 
+        print("\n========== GRAPH EXECUTION ==========\n")
+
+        for message in result["messages"]:
+            message.pretty_print()
+
+        print("\n=====================================\n")
+
         print(
-            "\nAssistant:",
+            "Assistant:",
             result["messages"][-1].content,
             "\n",
         )
