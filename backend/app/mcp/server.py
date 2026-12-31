@@ -1,3 +1,4 @@
+import sys
 import os
 from pathlib import Path
 
@@ -40,6 +41,18 @@ async def search_flights(
         Available flights, prices and seat availability.
     """
 
+    print(
+        f"[MCP DEBUG] Business API URL: {BUSINESS_API_URL}",
+        file=sys.stderr,
+    )
+
+    print(
+        f"[MCP DEBUG] origin={origin}, "
+        f"destination={destination}, "
+        f"departure_date={departure_date}",
+        file=sys.stderr,
+    )
+
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
             response = await client.get(
@@ -56,14 +69,27 @@ async def search_flights(
             return {"data": response.json()}
 
     except httpx.HTTPStatusError as exc:
+        print(
+            f"[MCP ERROR] HTTP {exc.response.status_code}: "
+            f"{exc.response.text}",
+            file=sys.stderr,
+        )
+
         raise RuntimeError(
             f"Business API returned HTTP "
             f"{exc.response.status_code}"
         ) from exc
 
     except httpx.RequestError as exc:
+        print(
+            f"[MCP ERROR] {type(exc).__name__}: {exc}",
+            file=sys.stderr,
+        )
+
         raise RuntimeError(
-            "Unable to connect to the Business API"
+            f"Unable to connect to the Business API "
+            f"at {BUSINESS_API_URL}: "
+            f"{type(exc).__name__}: {exc}"
         ) from exc
 
 
